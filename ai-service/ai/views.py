@@ -9,7 +9,8 @@ from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from django.conf import settings
 from .service.inference import predict_image
-import cloudinary.uploader
+import cloudinary
+from cloudinary.uploader import upload
 import requests
 from .models import Submission
 
@@ -47,6 +48,11 @@ def upload_image(request):
 @parser_classes([MultiPartParser])
 def upload_and_predict(request):
 
+    cloudinary.config(
+        cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+        api_key=os.getenv("CLOUDINARY_API_KEY"),
+        api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    )
 
     user_id = request.headers.get("X-User-Id")
     if not user_id:
@@ -62,7 +68,7 @@ def upload_and_predict(request):
     # -------------------------
     # Upload original image to Cloudinary
     # -------------------------
-    upload_result = cloudinary.uploader.upload(image)
+    upload_result = upload(image)
     input_url = upload_result["secure_url"]
 
     # -------------------------
@@ -82,7 +88,7 @@ def upload_and_predict(request):
     # -------------------------
     # Upload AI output image
     # -------------------------
-    output_upload = cloudinary.uploader.upload(result["output_image_path"])
+    output_upload = upload(result["output_image_path"])
     output_url = output_upload["secure_url"]
 
     # -------------------------

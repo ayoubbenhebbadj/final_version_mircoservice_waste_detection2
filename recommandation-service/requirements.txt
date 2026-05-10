@@ -5,3 +5,4 @@ python-dotenv
 python-consul
 requests
 mysqlclient
+django-cors-headers

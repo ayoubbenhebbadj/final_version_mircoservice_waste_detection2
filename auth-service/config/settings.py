@@ -58,11 +58,12 @@ SECRET_KEY = 'django-insecure-8^v28k310916)i7g40^z2d^+%dx!@w#9ij%8w-%5t@ne+5y3qj
 DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
-AUTH_USER_MODEL = "auth_app.User"
+AUTH_USER_MODEL = 'auth_app.User'
 
 # Application definition
 
 INSTALLED_APPS = [
+    'corsheaders',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -74,6 +75,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -165,3 +167,6 @@ SIMPLE_JWT = {
     "USER_ID_FIELD": "id",
 
 }
+
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True

@@ -11,6 +11,7 @@ class GatewayAppConfig(AppConfig):
         self.register_with_consul()
 
     def register_with_consul(self):
+        import socket
         for i in range(10):
             try:
                 c = consul.Consul(
@@ -18,13 +19,15 @@ class GatewayAppConfig(AppConfig):
                     port=settings.CONSUL_PORT
                 )
 
+                service_address = socket.gethostbyname(socket.gethostname())
+
                 c.agent.service.register(
                     name=settings.SERVICE_NAME,
                     service_id="gateway-service-1",
-                    address=settings.SERVICE_NAME,
+                    address=service_address,
                     port=settings.SERVICE_PORT,
                     check=consul.Check.http(
-                        f"http://{settings.SERVICE_NAME}:{settings.SERVICE_PORT}/api/health/",
+                        f"http://{service_address}:{settings.SERVICE_PORT}/api/health/",
                         interval="10s",
                         timeout="5s"
                     )

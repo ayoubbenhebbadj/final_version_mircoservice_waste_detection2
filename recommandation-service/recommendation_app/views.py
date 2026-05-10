@@ -27,8 +27,8 @@ def get_recommendations(request):
 @api_view(['GET'])
 def get_by_waste_type(request, waste_type):
     try:
-        rec = Recommendation.objects.get(waste_type=waste_type)
+        rec = Recommendation.objects.get(waste_type__iexact=waste_type)
         serializer = RecommendationSerializer(rec)
         return Response(serializer.data)
     except Recommendation.DoesNotExist:
-        return Response({"error": "Not found"}, status=404)
+        return Response({"error": f"Recommendation for '{waste_type}' not found"}, status=404)

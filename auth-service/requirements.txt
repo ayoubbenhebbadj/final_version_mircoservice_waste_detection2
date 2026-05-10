@@ -6,3 +6,4 @@ python-consul
 requests
 mysqlclient
 pika
+django-cors-headers

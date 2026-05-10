@@ -5,3 +5,4 @@ djangorestframework-simplejwt
 python-consul
 requests
 python-dotenv
+django-cors-headers
